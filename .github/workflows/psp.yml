@@ -17,8 +17,9 @@ jobs:
           apk add --no-cache python3 || (apt-get update && apt-get install -y python3)
           sed -i 's/-Werror[^"'\'' ]*//g' wscript
           sed -i 's/typedef uint32_t uint32;//g' mainui/miniutl/miniutl.h
+          sed -i 's/typedef unsigned int uint32;/\/\/fixed/g' mainui/extdll_menu.h
           export CFLAGS="-O2 -G0 -std=gnu99 -fpermissive -Wno-error -fno-strict-aliasing"
-          export CXXFLAGS="-O2 -G0 -std=gnu++11 -fpermissive -Wno-error -fno-strict-aliasing"
+          export CXXFLAGS="-O2 -G0 -std=gnu++11 -Duint32=uint32_t -fpermissive -Wno-error -fno-strict-aliasing"
           python3 ./waf configure -T release --psp=prx,660,HW
           python3 ./waf build
           find . -name "*.PBP" -o -name "*.prx"
