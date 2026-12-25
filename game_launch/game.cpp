@@ -14,7 +14,8 @@ GNU General Public License for more details.
 */
 
 #include "port.h"
-
+#include <pspdebug.h>
+#include <pspkernel.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -65,10 +66,12 @@ static void Xash_Error( const char *szFmt, ... )
 	va_end( args );
 
 #if defined( _WIN32 )
-	MessageBoxA( NULL, buffer, "Xash Error", MB_OK );
 #else
-	fprintf( stderr, "Xash Error: %s\n", buffer );
+    pspDebugScreenInit();
+    pspDebugScreenPrintf( "Xash Error: %s\n", buffer );
+    sceKernelDelayThread( 5000000 );
 #endif
+    exit( 1 );
 	exit( 1 );
 }
 
