@@ -15,10 +15,12 @@ jobs:
       - name: Configure and Build
         run: |
           apk add --no-cache python3 || (apt-get update && apt-get install -y python3)
-          python3 ./waf configure -T release --psp
+          python3 ./waf configure -T release --psp=prx,660,HW
           python3 ./waf build
       - name: Upload EBOOT
         uses: actions/upload-artifact@v4
         with:
           name: xash3d-psp-fat
-          path: build/**/EBOOT.PBP
+          path: |
+            build/**/*.PBP
+            build/**/*.prx
