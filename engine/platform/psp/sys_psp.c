@@ -30,7 +30,7 @@ GNU General Public License for more details.
 PSP_MODULE_INFO( "Xash3D", PSP_MODULE_USER, 1, 0 );
 PSP_MAIN_THREAD_ATTR( PSP_THREAD_ATTR_USER | PSP_THREAD_ATTR_VFPU );
 PSP_MAIN_THREAD_STACK_SIZE_KB( 512 );
-PSP_HEAP_SIZE_KB( -6 * 1024 ); /* 3 MB for prx modules */
+PSP_HEAP_SIZE_KB( -2 * 1024 ); /* 3 MB for prx modules */
 
 static qboolean	psp_audiolib_init = false;
 
