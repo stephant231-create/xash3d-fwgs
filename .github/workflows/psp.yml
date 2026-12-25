@@ -1,3 +1,4 @@
+
 name: Build PSP
 on:
   push:
@@ -16,8 +17,8 @@ jobs:
         run: |
           apk add --no-cache python3 || (apt-get update && apt-get install -y python3)
           sed -i 's/-Werror[^"'\'' ]*//g' wscript
-          export CFLAGS="-O2 -G0 -fpermissive -Wno-error -fno-strict-aliasing"
-          export CXXFLAGS="-O2 -G0 -fpermissive -Wno-error -fno-strict-aliasing"
+          export CFLAGS="-O2 -G0 -std=gnu99 -fpermissive -Wno-error -fno-strict-aliasing"
+          export CXXFLAGS="-O2 -G0 -std=gnu++11 -fpermissive -Wno-error -fno-strict-aliasing"
           python3 ./waf configure -T release --psp=prx,660,HW
           python3 ./waf build
       - name: Upload EBOOT
