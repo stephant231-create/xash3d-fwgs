@@ -14,8 +14,9 @@ jobs:
           submodules: recursive
       - name: Configure and Build
         run: |
-          ./waf configure -T release --psp
-          ./waf build
+          ln -sf /usr/bin/python3 /usr/bin/python
+          python3 ./waf configure -T release --psp
+          python3 ./waf build
       - name: Upload EBOOT
         uses: actions/upload-artifact@v4
         with:
