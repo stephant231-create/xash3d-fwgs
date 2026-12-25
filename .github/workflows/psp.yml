@@ -12,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-     - name: Configure and Build
+      - name: Configure and Build
         run: |
-          apk add --no-cache python3 || apt-get update && apt-get install -y python3
+          apk add --no-cache python3 || (apt-get update && apt-get install -y python3)
           python3 ./waf configure -T release --psp
           python3 ./waf build
       - name: Upload EBOOT
