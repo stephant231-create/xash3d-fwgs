@@ -42,7 +42,7 @@ static int Platform_ExitCallback( int count, int arg, void *common )
 
 static int Platform_PowerCallback( int count, int arg, void *common )
 {
-	P5Ram_PowerCallback( count, arg, common );
+//	P5Ram_PowerCallback( count, arg, common );
 	return 0;
 }
 
@@ -340,12 +340,12 @@ void Platform_Init( void )
 	Platform_InitAudioLibs();
 
 	// P5 Ram init
-	P5Ram_Init();
+//	P5Ram_Init();
 }
 
 void Platform_Shutdown( void )
 {
-	P5Ram_Shutdown();
+//	P5Ram_Shutdown();
 	Platform_ShutdownAudioLibs();
 #if XASH_PROFILING
 	gprof_cleanup();
