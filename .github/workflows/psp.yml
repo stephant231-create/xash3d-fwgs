@@ -25,10 +25,7 @@ jobs:
           export CXXFLAGS="-O2 -G0 -std=gnu++11 -D_GNU_SOURCE -fpermissive -Wno-error -fno-strict-aliasing"
           python3 ./waf configure -T release --psp=prx,660,HW
           python3 ./waf build
-          ELF_FILE=$(find build -name "*.elf" | head -n 1)
-          psp-prxgen "$ELF_FILE" build/xash_final.prx
-          mksfo "Half-Life PSP Fat" build/PARAM.SFO
-          pack-pbp build/EBOOT_FINAL.PBP build/PARAM.SFO NULL NULL NULL NULL NULL build/xash_final.prx NULL
+          pack-pbp build/EBOOT_FINAL.PBP build/engine/PARAM.SFO NULL NULL NULL NULL NULL build/engine/xash.prx NULL
       - name: Upload EBOOT
         uses: actions/upload-artifact@v4
         with:
